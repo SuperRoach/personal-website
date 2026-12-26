@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 460" fill="none" stroke="#121738" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <title>Bigscreen Friends on a phone next to a VR headset</title>
+  <defs>
+    <linearGradient id="band" x2="0" y2="1">
+      <stop stop-color="#fff9ec"/><stop offset="1" stop-color="#afb8ef"/>
+    </linearGradient>
+    <linearGradient id="shell" x1=".2" y1=".2" x2=".75" y2="1">
+      <stop stop-color="#fffbed"/><stop offset=".78" stop-color="#f3eedf"/><stop offset="1" stop-color="#bac6f5"/>
+    </linearGradient>
+    <g id="sensor">
+      <rect x="-10" y="-29" width="20" height="58" rx="10" fill="#161b40" stroke-width="2"/>
+      <circle cy="-17" r="6" fill="#5264bf" stroke="#242c63" stroke-width="2"/>
+      <circle cy="-18" cx="-1" r="2.5" fill="#a9dbff" stroke="none"/>
+      <circle cy="16" r="5" fill="#313b7a" stroke="none"/>
+    </g>
+    <g id="online" stroke="none">
+      <rect width="165" height="51" rx="10" fill="#2a304f"/>
+      <rect x="51" y="15" width="65" height="7" rx="3.5" fill="#f6f0db"/>
+      <rect x="51" y="30" width="38" height="5" rx="2.5" fill="#a5add5"/>
+      <circle cx="146" cy="25" r="5.5" fill="#98f0a2"/>
+    </g>
+  </defs>
+  <ellipse cx="318" cy="395" rx="222" ry="15" stroke="none" fill="#344aaf" opacity=".2"/>
+  <path d="m77 172-34-8m39-10-19-19m18 55-19 6M383 115l9-32m11 39 24-21m-2 39 25-3" stroke-width="5"/>
+  <path d="M45 309q17 0 17-22 0 22 17 22-17 0-17 22 0-22-17-22ZM475 65q21 0 21-24 0 24 21 24-21 0-21 24 0-24-21-24Z" fill="#ffdb76" stroke-width="3"/>
+  <!-- Enamel phone edge and buttons -->
+  <g transform="translate(124 39) rotate(-11 104 188)">
+    <rect x="7" y="7" width="206" height="373" rx="33" fill="#121738"/>
+    <rect x="-5" y="79" width="12" height="37" rx="5" fill="#c1d6ff"/>
+    <rect x="-5" y="128" width="12" height="37" rx="5" fill="#c1d6ff"/>
+    <rect x="200" y="107" width="15" height="64" rx="5" fill="#7b8adb"/>
+    <rect width="206" height="373" rx="32" fill="#5267d1"/>
+    <path d="M4 124V31Q4 4 32 4h143" stroke="#c9d6ff" stroke-width="3"/>
+    <rect x="8" y="8" width="190" height="357" rx="24" fill="#151a33"/>
+    <path d="M12 76V35Q12 11 36 11H165Q194 11 194 39V72Z" fill="#1f2648" stroke="none"/>
+    <rect x="76" y="17" width="54" height="13" rx="7" fill="#080c20" stroke="none"/>
+    <circle cx="121" cy="23.5" r="3" fill="#445191" stroke="none"/>
+    <text x="22" y="61" fill="#fff9eb" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="23" letter-spacing="-.7" stroke="none">Friends</text>
+    <path d="M160 47v10m-5-5h10" stroke="#9fb7ff" stroke-width="3"/>
+    <circle cx="177" cy="47" r="4" fill="#9fb7ff" stroke="none"/>
+    <path d="M169 59c0-9 16-9 16 0Z" fill="#9fb7ff" stroke="none"/>
+    <rect x="21" y="84" width="164" height="22" rx="10" fill="#303854" stroke="none"/>
+    <path d="m39 98 4 4M52 95h54" stroke="#aeb6da" stroke-width="2.6"/>
+    <circle cx="36" cy="94" r="4.6" stroke="#aeb6da" stroke-width="2.6"/>
+    <use xlink:href="#online" x="21" y="118"/>
+    <use xlink:href="#online" x="21" y="177"/>
+    <use xlink:href="#online" x="21" y="236"/>
+    <!-- Three illustrative avatars. No account data. -->
+    <g stroke-width="2.3">
+      <g transform="translate(46 144)">
+        <circle r="18" fill="#ffd881" stroke="none"/>
+        <path d="M-14 4V-12L-5-7H5L14-12V4C14 17-14 17-14 4Z" fill="#ff9166"/>
+        <path d="M-6 0v2M6 0v2M-3 6q3 4 6 0"/>
+      </g>
+      <g transform="translate(46 202)">
+        <circle r="18" fill="#b3baff" stroke="none"/>
+        <path d="M0-7v-5M-12-2q0-6 7-6H5Q12-8 12-2v8q0 5-6 5H-6q-6 0-6-5Z" fill="#99ecc0"/>
+        <circle cy="-12" r="2" fill="#f5eb94"/><path d="M-5 0v3M5 0v3"/>
+      </g>
+      <g transform="translate(46 262)">
+        <circle r="18" fill="#ff956e" stroke="none"/>
+        <path d="M-12 11V0C-12-17 12-17 12 0V11L6 7 0 11-6 7Z" fill="#fff5dc"/>
+        <path d="M-5-2v3M5-2v3"/>
+      </g>
+    </g>
+    <path d="M19 300h169" stroke="#414965" stroke-width="2"/>
+    <circle cx="47" cy="315" r="5" fill="#91b5ff" stroke="none"/>
+    <path d="M37 329c0-12 20-12 20 0Z" fill="#91b5ff" stroke="none"/>
+    <rect x="90" y="311" width="22" height="15" rx="3" stroke="#979fbd" stroke-width="3"/>
+    <path d="M69 350h69" stroke="#fff9eb" stroke-width="5"/>
+  </g>
+  <!-- Head strap, foam gasket and front shell -->
+  <g transform="translate(385 268) rotate(12)">
+    <path d="M-145 12C-171-112-67-130 33-115C125-101 179-60 155 22L125 16C137-39 86-64 23-70C-51-77-104-55-99 19Z" fill="url(#band)"/>
+    <path d="M-139-32C-133-118-19-121 68-101" stroke="#fff" stroke-width="5"/>
+    <path d="M-106-44C-60-88 109-87 128-21L131 17L90 9C69-35-53-44-92 4Z" fill="#56669e"/>
+    <path d="M70-43C80-95 48-111-1-119l-45-2c30 13 45 30 34 80Z" fill="#fff9e9"/>
+    <path d="M-24-113q42 20 29 58" stroke="#b1c1ed" stroke-width="6"/>
+    <path d="M-83-32C-59-53 55-63 107-42Q134-31 150-3L152 45C150 84 104 99 71 89L-90 74Z" fill="#252d59"/>
+    <path d="M73-36L125-50Q148-53 157-34L163-15Q166-4 156 0L76 31Z" fill="url(#band)"/>
+    <path d="M80-12 153-33" stroke="#fff" stroke-width="4"/>
+    <path d="M30-43Q100-53 115-4L120 40Q122 86 74 96L50 99Z" fill="#879ad3"/>
+    <path d="M-131-11C-125-45-63-47-12-48C40-49 92-45 98-9L104 52Q106 97 59 101L19 103Q5 104-3 93Q-16 73-31 94Q-37 103-50 102L-96 98Q-140 95-139 54Z" fill="url(#shell)"/>
+    <path d="M-133 59Q-128 83-97 86L-53 89Q-41 89-35 82Q-16 59 0 81Q7 90 20 90L59 88Q95 88 99 55" stroke="#a4b6ec" stroke-width="5"/>
+    <path d="M-116-17Q-107-37-33-37" stroke="#fff" stroke-width="6"/>
+    <use xlink:href="#sensor" transform="translate(-99 24) rotate(5)"/>
+    <use xlink:href="#sensor" transform="translate(-19 21)"/>
+    <use xlink:href="#sensor" transform="translate(62 24) rotate(-6)"/>
+    <circle cx="14" cy="-21" r="4" fill="#75cf89" stroke-width="2"/>
+  </g>
+</svg>

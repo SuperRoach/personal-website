@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 460" fill="none" stroke="#13172b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Athena, a blue racing pedal car with a GPS marker</title>
+  <defs>
+    <path id="shell" d="M78 188C144 183 171 171 215 151C285 119 341 124 400 165L452 199C496 214 540 234 554 267C562 286 542 300 505 311V305A55 55 0 0 0 395 305V317Q312 326 235 317V305A55 55 0 0 0 125 305L100 289Q89 281 87 263Z"/>
+    <clipPath id="paint"><use xlink:href="#shell"/></clipPath>
+    <g id="wheel">
+      <circle r="49" fill="#242943" stroke-width="4"/>
+      <path d="M-43 -10A44 44 0 0 1 32 -30" stroke="#515879" stroke-width="3"/>
+      <circle r="36" fill="#fff2ce" stroke-width="3"/>
+      <circle r="29" fill="#171d40" stroke-width="2"/>
+      <g fill="#a9baff" stroke="none">
+        <path id="spoke" d="M-3 -8L6 -30L17 -26L3 -6Z"/>
+        <use xlink:href="#spoke" transform="rotate(60)"/>
+        <use xlink:href="#spoke" transform="rotate(120)"/>
+        <use xlink:href="#spoke" transform="rotate(180)"/>
+        <use xlink:href="#spoke" transform="rotate(240)"/>
+        <use xlink:href="#spoke" transform="rotate(300)"/>
+      </g>
+      <circle r="12" fill="#ff8c61" stroke-width="3"/>
+      <circle r="4" fill="#ffdf8a" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <g transform="rotate(-10 300 260)">
+    <ellipse cx="315" cy="359" rx="233" ry="9" fill="#b54929" stroke="none" opacity=".23"/>
+    <path d="M101 355H499M515 355H537M47 218H71M15 245H75M53 272H69M102 159H163M186 125H228" stroke-width="3"/>
+    <path d="M17 230H48M65 174H121M202 109H252M44 315H109" stroke="#fff5d8" stroke-width="6"/>
+    <path d="M126 306L113 250L236 227L408 222L515 253L508 312L392 322H237Z" fill="#11142c"/>
+    <use xlink:href="#wheel" x="180" y="305"/>
+    <use xlink:href="#wheel" x="450" y="305"/>
+    <use xlink:href="#shell" x="3" y="4" fill="#13172b"/>
+    <use xlink:href="#shell" fill="#2436b8"/>
+    <g clip-path="url(#paint)" stroke="none">
+      <path fill="#6579fe" d="M72 184L285 93L410 139L537 222L552 255Q492 210 349 214L74 203Z"/>
+      <path fill="#172177" d="M80 247Q104 257 139 260Q194 229 233 285Q359 311 403 249L505 229L578 269L526 322L201 352L71 307Z"/>
+      <path fill="#fff4d9" d="M41 209L121 212L243 241L129 231L36 231ZM225 292Q336 298 434 234L505 201L547 235L460 241Q354 287 225 298Z"/>
+      <path fill="#ffcf61" d="M60 232L128 235L228 244L69 243ZM227 300Q355 290 477 231L522 222L536 237L454 247Q328 301 227 307Z"/>
+      <path fill="#ff955c" d="M141 213L162 214L209 228L190 224Z"/>
+      <path fill="#fff3de" d="M164 173L278 115L377 126L476 207Q417 198 344 151Q298 131 230 158Z"/>
+      <path fill="#ffd869" d="M75 180L161 176L129 196L74 196Z"/>
+      <path fill="#3348c6" d="M234 313Q307 318 395 312L397 318L234 322Z"/>
+    </g>
+    <use xlink:href="#shell" stroke-width="4"/>
+
+    <!-- Tinted canopy and roll bar. -->
+    <path d="M147 192C205 174 237 145 290 142C349 138 384 172 432 200Q337 200 147 192Z" fill="#172558"/>
+    <path fill="#597edd" stroke="none" d="M165 189C231 161 244 152 290 149Q348 145 411 196L277 192L259 177Q243 171 203 188Z"/>
+    <path fill="#b8e5f6" stroke="none" d="M156 191C207 171 239 150 287 145L252 193L230 192L252 159L207 190ZM297 145H312L277 193H265ZM351 156Q391 178 423 198L375 196Z"/>
+    <path d="M311 144L341 196L357 197L329 146Z" fill="#172558" stroke-width="2"/>
+    <path d="M239 160Q270 146 302 149M340 155L356 162" stroke="#fffce5" stroke-width="4"/>
+    <path d="M252 204L424 210M234 203H221M350 201L360 223" stroke="#151e60" stroke-width="2"/>
+    <path d="M252 206L340 209" stroke="#95a7fe" stroke-width="2"/>
+    <path d="M156 201L171 202M176 202L191 203M196 203L211 204" stroke-width="3"/>
+    <path d="M81 201H94L99 224L83 223Z" fill="#ff7358" stroke-width="2.5"/>
+    <path d="M517 239Q538 246 549 265L527 262L504 246Z" fill="#ffecb0" stroke-width="2.5"/>
+    <path d="M548 282L514 285L509 296Q539 290 548 282Z" fill="#11142c" stroke-width="2"/>
+    <path d="M129 270A61 61 0 0 1 215 255M412 257A61 61 0 0 1 495 265" stroke="#7e95ff" stroke-width="3"/>
+    <path d="M231 274L238 289M398 274L391 289" stroke-width="2"/>
+    <path d="M375 220L385 220M369 226L379 226" stroke="#13194f" stroke-width="2.5"/>
+    <circle cx="108" cy="265" r="3" fill="#ffd768" stroke-width="1.5"/>
+
+    <!-- Hand-lettered racing wordmark. -->
+    <g transform="translate(248 240) scale(.88) skewX(-14)" stroke="none" fill="#fffae9" fill-rule="evenodd">
+      <path id="letter-a" d="M0 26L7 0H21L28 26H19L18 21H10L9 26ZM11 15H17L14 4Z"/>
+      <path d="M26 0H49V7H42V26H33V7H26ZM51 0H59V9H66V0H74V26H66V16H59V26H51ZM77 0H98V6H85V10H97V16H85V20H98V26H77ZM101 0H110L118 14V0H126V26H117L109 12V26H101Z"/>
+      <use xlink:href="#letter-a" x="127"/>
+    </g>
+  </g>
+
+  <g transform="translate(448 82)">
+    <ellipse cy="63" rx="26" ry="6" stroke-width="2.5"/>
+    <path d="M0 59C-11 43 -38 20 -38 -2A38 38 0 0 1 38 -2C38 20 11 43 0 59Z" fill="#13172b" transform="translate(3 3)"/>
+    <path d="M0 59C-11 43 -38 20 -38 -2A38 38 0 0 1 38 -2C38 20 11 43 0 59Z" fill="#ffda66"/>
+    <path d="M0 55C8 38 40 3 19 -32Q35 -23 36 -2C36 17 10 42 0 55Z" stroke="none" fill="#ff9159"/>
+    <circle r="15" cy="-2" fill="#fff5da"/>
+    <path d="M-28 -8Q-25 -22 -12 -28" stroke="#fffae1" stroke-width="5"/>
+    <path d="M-56 -13L-69 -18M-54 4H-76M55 -13L68 -18M54 4H76" stroke-width="3"/>
+  </g>
+</svg>

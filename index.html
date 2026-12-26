@@ -6,6 +6,7 @@
   <meta name="description" content="Brett James, engineering lead and mobile developer in Ballarat, Australia.">
   <meta name="theme-color" content="#f5f0e5">
   <title>Brett James · Engineering & side projects</title>
+  <link rel="icon" type="image/svg+xml" href="./planet.svg">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./navigation.js"></script>
 </head>
@@ -24,9 +25,8 @@
     <section id="hello" class="card hello" aria-labelledby="name">
       <div class="frame composition">
         <div class="content">
-          <p class="location">Ballarat, Australia</p>
           <h1 id="name">Brett<br> James<span>.</span></h1>
-          <p class="intro">I lead engineering teams and build mobile apps. After hours, I tend to build more things.</p>
+          <p class="intro">I lead engineering teams and build mobile apps.</p>
         </div>
         <div class="art identity" aria-hidden="true">
           <div class="sky">
@@ -42,31 +42,72 @@
           </div>
         </div>
         <div class="actions">
-          <a class="action primary" href="#workbench">See what I make <span aria-hidden="true">↓</span></a>
+          <a class="action primary" href="#workbench">See what I’ve made</a>
         </div>
       </div>
     </section>
-    <section id="workbench" class="card workbench" aria-labelledby="things">
-      <div class="frame composition">
-        <div class="content">
-          <h2 id="things">Things<br> I make<span>.</span></h2>
-          <p class="intro">Mobile apps, VR sculpting tools, and the occasional GPS tracker for a pedal car.</p>
+    <section id="workbench" class="card workbench" aria-labelledby="things" aria-roledescription="carousel">
+      <div class="frame showcase">
+        <div class="project-header">
+          <h2 id="things">What I’ve made</h2>
+          <div class="project-controls" hidden>
+            <button type="button" aria-label="Previous project" aria-controls="projects" data-step="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+            </button>
+            <span class="project-count" aria-hidden="true"></span>
+            <button type="button" aria-label="Next project" aria-controls="projects" data-step="1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
-        <div class="art tools" aria-hidden="true">
-          <div class="tile phone"><span></span></div>
-          <div class="tile sculpt"><span></span></div>
-          <div class="tile tracker"><span></span></div>
+        <div class="projects" id="projects" tabindex="0" role="group" aria-label="Projects">
+          <article class="project" data-project="bigscreen-friends" aria-labelledby="friends-title">
+            <div class="art friends-art">
+              <img src="./bigscreen.svg" alt="A VR headset beside a phone showing friends online" width="600" height="460">
+            </div>
+            <div class="project-copy">
+              <h3 id="friends-title">Bigscreen<br> Friends<span>.</span></h3>
+              <p>I got tired of putting on my VR headset just to see who was around. Now I can check friends and rooms from my phone.</p>
+              <div class="actions">
+                <a class="action primary" href="https://bigscreenfriends.com/get/">Get the app</a>
+              </div>
+              <a class="project-note" href="https://play.google.com/store/apps/details?id=com.bcrossappdev.bigscreenfriends">1,000+ downloads on Google Play</a>
+            </div>
+          </article>
+          <article class="project" data-project="athena" aria-labelledby="athena-title">
+            <div class="art athena-art">
+              <img src="./athena.svg" alt="Athena, a racing pedal car with a GPS marker" width="600" height="460">
+            </div>
+            <div class="project-copy">
+              <h3 id="athena-title">Tracking<br> Athena<span>.</span></h3>
+              <p>Where’s our pedal car? I built a GPS tracker that sends its position over 4G so the school team can follow each lap from the pits.</p>
+              <div class="actions">
+                <a class="action primary" href="https://github.com/SuperRoach/ebt">View on GitHub</a>
+              </div>
+              <span class="project-note">Energy Breakthrough, Maryborough</span>
+            </div>
+          </article>
+          <article class="project" data-project="pliant" aria-labelledby="pliant-title">
+            <div class="art pliant-art">
+              <img src="./pliant.svg" alt="A digital clay sculpture with a wireframe and sculpting brush" width="600" height="460">
+            </div>
+            <div class="project-copy">
+              <h3 id="pliant-title">Pliant<span>.</span></h3>
+              <p>I wanted to sculpt in VR and still get the screw holes in the right place. Pliant lets me shape digital clay and turn it into a 3D print.</p>
+              <div class="actions">
+                <a class="action primary" href="https://pliantsculpt.com/">Try Pliant</a>
+              </div>
+              <a class="project-note" href="https://github.com/SuperRoach/centrasculpt">View the source on GitHub</a>
+            </div>
+          </article>
         </div>
-        <div class="actions">
-          <a class="action primary" href="#contact">Say hello <span aria-hidden="true">↓</span></a>
-        </div>
+        <div class="project-feedback" role="status"></div>
       </div>
     </section>
     <section id="contact" class="card contact" aria-labelledby="say-hello">
       <div class="frame composition">
         <div class="content">
           <h2 id="say-hello">Say<br> hello<span>.</span></h2>
-          <p class="intro">Want to talk mobile, engineering leadership, or something you’re building?</p>
         </div>
         <div class="art post" aria-hidden="true">
           <div class="postcard">
@@ -76,11 +117,18 @@
           <span class="post-arrow">↗</span>
         </div>
         <div class="actions">
-          <a class="action primary" href="https://www.linkedin.com/in/brett-james-aba238180/">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a class="action" href="https://github.com/SuperRoach">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="action primary" href="https://www.linkedin.com/in/brett-james-aba238180/">LinkedIn</a>
+          <a class="action" href="https://github.com/SuperRoach">GitHub</a>
         </div>
       </div>
     </section>
   </main>
+  <template id="share-project">
+    <button class="action share" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M7.7 10.6 15.3 6.4M7.7 13.4l7.6 4.2"/></svg>
+      <span>Share</span>
+    </button>
+  </template>
+  <script type="module" src="./projects.js"></script>
 </body>
 </html>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 460" fill="none" stroke="#13172b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <title>A sculpting brush shaping a loop of green digital clay</title>
+  <defs>
+    <path id="arc" d="M333 134C424 124 507 171 507 241C507 303 436 356 337 361C258 364 177 318 135 246L200 206C234 257 283 277 340 277C385 277 429 256 429 237C429 220 384 202 334 207Z"/>
+    <clipPath id="tube"><use xlink:href="#arc"/></clipPath>
+    <clipPath id="crossing"><path d="M169 293L236 250L341 266L362 377L185 356Z"/></clipPath>
+    <g id="front">
+      <use xlink:href="#arc" fill="#d4edb0"/>
+      <g clip-path="url(#tube)" stroke="none">
+        <path d="M329 132L414 141Q400 147 398 167C445 172 481 211 463 252C450 280 430 285 418 282Q414 254 373 237L323 227Z" fill="#589a7d"/>
+        <path d="M333 131L379 131Q393 175 387 218L331 216Z" fill="#2c695f"/>
+        <path d="M137 226C190 281 258 332 336 332C427 332 494 283 505 224L517 292L430 375L203 366Z" fill="#8ec584"/>
+        <path d="M156 273C260 361 383 379 491 281Q466 358 364 380L216 361Z" fill="#569676"/>
+        <path d="M131 230L212 198L243 256Q187 262 187 306Z" fill="#366c5e"/>
+        <path d="M205 260C280 306 376 304 431 253C382 323 268 319 205 260Z" fill="#f5ffcf"/>
+        <path d="M395 143C462 158 495 200 490 232Q482 175 395 143Z" fill="#f5ffcf"/>
+      </g>
+      <!-- Surface topology follows the bend of the tube. -->
+      <g stroke="#397a65" stroke-width="2.1" clip-path="url(#tube)">
+        <path d="M176 266C255 356 401 359 475 267M181 248C257 331 395 336 463 258M197 236C258 304 379 316 448 255M209 225C275 291 375 289 431 248"/>
+        <path d="M243 246C222 248 187 286 192 310M262 258C242 257 207 303 218 330M285 265C260 275 246 317 251 344M307 272C282 290 277 328 285 357M334 272C311 298 316 342 324 365M357 273C344 301 351 343 363 362M378 268C372 293 388 338 403 354M398 261C399 286 422 322 440 339M414 249C425 277 451 302 471 315"/>
+      </g>
+      <path d="M410 314Q444 304 467 275" stroke="#fcffdf" stroke-width="4"/>
+      <use xlink:href="#arc"/>
+    </g>
+    <path id="crown" d="M135 246C82 135 149 43 238 38C326 33 382 111 380 194C379 249 347 312 322 337L259 287C287 256 302 215 299 181C295 143 269 112 237 115C206 118 178 154 200 206Z"/>
+    <clipPath id="cap"><use xlink:href="#crown"/></clipPath>
+    <clipPath id="overlap"><path d="M245 105L349 84L396 169L362 266L283 252L276 165Z"/></clipPath>
+    <path id="side" d="M322 337C246 427 127 453 78 372C34 299 100 197 238 148C270 137 304 133 333 134L334 207C291 210 254 224 215 246C155 280 123 319 149 340C166 354 219 333 259 287Z"/>
+    <clipPath id="bend"><use xlink:href="#side"/></clipPath>
+  </defs>
+  <g transform="translate(-9 0)">
+    <ellipse cx="262" cy="417" rx="182" ry="9" fill="#132f30" opacity=".52" stroke="none"/>
+    <use xlink:href="#front"/>
+    <g id="upper">
+    <use xlink:href="#crown" fill="#d4edb0"/>
+    <g clip-path="url(#cap)" stroke="none">
+      <path d="M145 191C125 119 195 75 245 89C313 107 338 191 301 253L271 288L237 120L143 217Z" fill="#87bf87"/>
+      <path d="M144 191Q170 101 245 105L205 197Z" fill="#579679"/>
+      <path d="M118 209L206 139L226 213L130 254Z" fill="#3a725e"/>
+      <path d="M317 63C370 125 379 226 287 310L313 344L413 161Z" fill="#85c17e"/>
+      <path d="M269 282L275 228Q323 264 389 241L331 340Z" fill="#579679"/>
+      <path d="M269 282L274 250Q333 289 384 254L331 340Z" fill="#336958"/>
+      <path d="M133 147C152 35 295 17 344 118Q270 46 200 88Q154 114 133 147Z" fill="#edf9bf"/>
+    </g>
+    <path d="M165 94Q192 59 238 56M254 56L264 58" stroke="#fffdeb" stroke-width="9"/>
+    <path d="M352 150Q365 187 349 227" stroke="#aee299" stroke-width="4"/>
+    <use xlink:href="#crown"/>
+    </g>
+    <use xlink:href="#side" fill="#d4edb0"/>
+    <g clip-path="url(#bend)" stroke="none">
+      <path d="M76 354C112 397 177 415 260 343L296 297L319 345L205 439L72 398Z" fill="#8cc582"/>
+      <path d="M132 410Q218 421 298 316L329 341L226 434Z" fill="#589878"/>
+      <path d="M173 371C68 348 127 271 202 226Q245 199 319 179L329 226L147 325Q130 343 173 371Z" fill="#8ec584"/>
+      <path d="M157 350Q115 321 172 269C211 237 256 215 313 206L306 262L163 327Z" fill="#61a076"/>
+      <path d="M225 308Q229 350 275 376L331 331L259 276ZM246 133Q302 168 276 241L360 222L327 118Z" fill="#569878"/>
+      <path d="M240 310L295 362L302 342L253 297ZM259 135Q294 162 285 223L344 204L341 121Z" fill="#2e695a"/>
+      <path d="M78 302C132 213 209 185 271 168L256 148C174 171 93 229 78 302Z" fill="#edf9bf"/>
+    </g>
+    <use xlink:href="#side"/>
+    <path d="M93 270Q115 230 173 200M190 191L198 187" stroke="#fffdeb" stroke-width="9"/>
+    <path d="M82 339Q87 368 111 382" stroke="#c1e49a" stroke-width="5"/>
+    <use xlink:href="#upper" clip-path="url(#overlap)"/>
+    <use xlink:href="#front" clip-path="url(#crossing)"/>
+    <!-- Brush radius and bevelled stylus. -->
+    <g transform="translate(399 302) rotate(-21)">
+      <ellipse rx="49" ry="31" stroke="#13172b" stroke-width="9"/>
+      <ellipse rx="49" ry="31" stroke="#ffad61" stroke-width="4"/>
+      <ellipse rx="36" ry="21" stroke="#fffad7" stroke-width="2.5"/>
+      <circle r="8" fill="#ff9451" stroke-width="3"/>
+    </g>
+    <g transform="translate(399 302) rotate(-51)">
+      <path d="M0 0L49 -21H251A21 21 0 0 1 251 21H49Z" fill="#13172b" transform="translate(-5 5)"/>
+      <path d="M0 0L49 -21H251A21 21 0 0 1 251 21H49Z" fill="#f58a50"/>
+      <path d="M52 6H270Q263 21 251 19H52Z" fill="#c85140" stroke="none"/>
+      <path d="M0 0L49 -21V21Z" fill="#fff1c6"/>
+      <path d="M0 0L20 -8V8Z" fill="#13172b"/>
+      <path d="M49 -21H91V21H49Z" fill="#313957"/>
+      <path d="M60 -19V18M70 -19V18M80 -19V18" stroke="#737db0" stroke-width="3"/>
+      <path d="M232 -21H250A21 21 0 0 1 250 21H232Z" fill="#ffcf61"/>
+      <path d="M221 -21V21"/>
+      <path d="M105 -11H182M196 -11H202M244 -11H249" stroke="#ffedb8" stroke-width="5"/>
+    </g>
+    <path d="M79 172L52 162M93 154L71 128M110 138L103 112M420 106L431 86M441 119L461 106" stroke="#f9f1ce" stroke-width="5"/>
+  </g>
+</svg>
