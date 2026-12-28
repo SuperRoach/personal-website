@@ -1,3 +1,6 @@
+import { prepareDemo, closeDemo } from './demos.js';
+import { stampProject } from './postcard.js';
+
 const strip = document.querySelector('#projects');
 const projects = [...strip.querySelectorAll('[data-project]')];
 const controls = document.querySelector('.project-controls');
@@ -6,6 +9,14 @@ const feedback = document.querySelector('.project-feedback');
 const title = project => project.querySelector('h3').textContent.replace(/\.$/, '');
 let selected = -1;
 let target = null;
+let inView = false;
+
+projects.forEach(prepareDemo);
+new IntersectionObserver(([entry]) => {
+  inView = entry.intersectionRatio >= .35;
+  if (inView && selected >= 0) stampProject(projects[selected]);
+  if (!entry.isIntersecting) closeDemo();
+}, { threshold: [0, .35] }).observe(strip);
 
 // Measure actual slide positions, including the responsive gap.
 function position(index) {
@@ -16,7 +27,9 @@ function update() {
   const index = Math.max(0, Math.min(projects.length - 1,
     Math.round(strip.scrollLeft / position(1)) || 0));
   if (index === selected) return;
+  closeDemo();
   selected = index;
+  if (inView) stampProject(projects[index]);
   count.textContent = `${index + 1} / ${projects.length}`;
   projects.forEach((project, i) => {
     if (i !== index && project.contains(document.activeElement)) {
@@ -39,7 +52,7 @@ if (projects.length > 1) {
     button.addEventListener('click', () => goTo((target ?? selected) + Number(button.dataset.step)));
   }
   strip.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.defaultPrevented || event.target.closest('.demo-stage') || event.altKey || event.ctrlKey || event.metaKey) return;
     const current = target ?? selected;
     const keys = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: projects.length - 1 };
     if (!Object.hasOwn(keys, event.key)) return;
@@ -53,20 +66,21 @@ if (projects.length > 1) {
   for (const event of ['pointerdown', 'wheel']) {
     strip.addEventListener(event, () => { target = null; }, { passive: true });
   }
-  const requested = new URL(location.href).searchParams.get('project');
+  const requested = location.pathname.match(/^\/projects\/([^/]+)\/?$/)?.[1]
+    ?? new URL(location.href).searchParams.get('project');
   const initial = projects.findIndex(project => project.dataset.project === requested);
   goTo(Math.max(0, initial), 'instant');
   target = null;
+  if (initial >= 0 && !location.hash) {
+    document.querySelector('#workbench').scrollIntoView({ behavior: 'instant' });
+  }
   new ResizeObserver(() => goTo(selected, 'instant')).observe(strip);
 }
 
 // A link opens the same project, even on a different device.
 const template = document.querySelector('#share-project');
 for (const project of projects) {
-  const url = new URL(location.href);
-  url.search = '';
-  url.searchParams.set('project', project.dataset.project);
-  url.hash = 'workbench';
+  const url = new URL(`/projects/${project.dataset.project}/`, location.origin);
   const data = { title: `${title(project)} by Brett James`, url: url.href };
   const canShare = navigator.share && (!navigator.canShare || navigator.canShare(data));
   if (!canShare && !navigator.clipboard?.writeText) continue;

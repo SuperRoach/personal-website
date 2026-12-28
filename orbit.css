@@ -1,0 +1,116 @@
+.identity button {
+  color: var(--paper);
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.identity button:focus-visible {
+  outline: 2px solid var(--hello-accent);
+  outline-offset: 3px;
+}
+
+.identity .orbit-trigger {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 47%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  touch-action: manipulation;
+}
+
+.identity .orbit-hint {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: max-content;
+  max-width: 92%;
+  pointer-events: none;
+  background: #10194c;
+  border-radius: .45rem;
+  padding: .32rem .55rem;
+  color: var(--paper);
+  font: 600 clamp(.8125rem, 3.6cqw, 1rem)/1.25 system-ui, sans-serif;
+}
+
+.identity .orbit-hint:empty { display: none; }
+.identity.is-playing .sky { transform: none; transition: none; }
+.identity.is-playing .planet-system { animation: none; transform: scale(.4); }
+.identity.is-playing .moon,
+.identity.is-playing .spark,
+.identity.is-playing .ring-glint,
+.identity.is-playing::before { display: none; }
+
+.identity .orbit-game,
+.identity .orbit-field,
+.identity .orbit-field canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.identity .orbit-field {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.identity .orbit-field:focus-visible { outline-offset: -4px; }
+.identity .orbit-field canvas { pointer-events: none; }
+.identity .orbit-heading {
+  position: absolute;
+  top: 2%;
+  left: 4%;
+  display: flex;
+  height: 44px;
+  align-items: center;
+  font-size: clamp(1rem, 5cqw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  pointer-events: none;
+}
+
+.identity .orbit-tools {
+  position: absolute;
+  top: 2%;
+  right: 2%;
+  display: flex;
+  background: #131c59de;
+  border-radius: .55rem;
+}
+
+.identity .orbit-tools button {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: clamp(.2rem, 1.8cqw, .75rem);
+  font: 650 clamp(.8125rem, 3.5cqw, .95rem)/1 system-ui, sans-serif;
+  border-radius: .45rem;
+  touch-action: manipulation;
+}
+
+.identity .orbit-tools button:is(:hover, :focus-visible) {
+  color: #131c59;
+  background: var(--hello-accent);
+}
+
+.identity #orbit-help {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+@container (max-width: 230px) {
+  .identity .orbit-heading { display: none; }
+  .identity .orbit-tools { top: 0; right: 0; }
+  .identity .orbit-tools button { padding-inline: .125rem; font-size: .75rem; }
+  .identity .orbit-hint { bottom: 0; font-size: .75rem; }
+}

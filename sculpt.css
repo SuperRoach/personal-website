@@ -1,0 +1,88 @@
+.sculpt-preview {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  color: var(--paper);
+}
+
+.sculpt-view {
+  position: absolute;
+  inset: 0 0 3.65rem;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.sculpt-view canvas {
+  display: block;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  filter: drop-shadow(0 4px 0 #0c252b77);
+}
+
+.sculpt-view canvas:active { cursor: grabbing; }
+.sculpt-view canvas:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: -3px;
+  border-radius: .5rem;
+}
+
+.sculpt-tools {
+  position: absolute;
+  inset: auto 0 .65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.sculpt-preview .sculpt-tools button {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 2em;
+  background: var(--paper);
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: .5rem .75rem;
+  min-height: 2.75rem;
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.sculpt-tools button::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  border: 1.5px solid;
+  border-radius: 50%;
+  background:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: 33.33% 33.33%;
+  transform: rotate(-25deg);
+}
+
+.sculpt-tools button[aria-pressed="true"] { background: var(--orange); }
+.sculpt-preview .sculpt-tools button:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+
+@media (hover: hover) {
+  .sculpt-preview .sculpt-tools button:hover { background: #d4edb0; }
+  .sculpt-preview .sculpt-tools button[aria-pressed="true"]:hover { background: #ffa371; }
+}
+
+/* Use the short panel's extra width to keep the model large on phones. */
+@container (max-height: 16rem) and (min-aspect-ratio: 3/2) and (min-width: 16rem) {
+  .sculpt-view { inset: 0 8.5rem 0 0; }
+  .sculpt-tools { left: auto; right: .65rem; flex-direction: column; gap: .5rem; }
+}
+
+@container (max-height: 8rem) or (max-width: 15rem) {
+  .sculpt-tools span { display: none; }
+}

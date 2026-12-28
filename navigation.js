@@ -1,5 +1,7 @@
-const links = [...document.querySelectorAll('nav a')];
-const cards = [...document.querySelectorAll('main section')];
+import './orbit.js';
+
+const links = [...document.querySelectorAll('.bar nav a')];
+const cards = [...document.querySelectorAll('main > section')];
 const visibility = new Map(cards.map(card => [card, 0]));
 
 const observer = new IntersectionObserver(entries => {
@@ -31,7 +33,7 @@ function resetParallax() {
 }
 
 heroArt.addEventListener('pointermove', event => {
-  if (!parallax.matches || event.pointerType !== 'mouse') return;
+  if (heroArt.classList.contains('is-playing') || !parallax.matches || event.pointerType !== 'mouse') return;
 
   const bounds = heroArt.getBoundingClientRect();
   const x = (event.clientX - bounds.left) / bounds.width - .5;
@@ -68,7 +70,7 @@ updateScrollShine();
 
 
 heroArt.addEventListener('click', event => {
-  if (event.pointerType !== 'touch' || !scrollShine.matches) return;
+  if (heroArt.classList.contains('is-playing') || event.pointerType !== 'touch' || !scrollShine.matches) return;
 
   const bounds = heroArt.getBoundingClientRect();
   const origin = {

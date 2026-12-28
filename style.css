@@ -371,57 +371,6 @@ h1 span, h2 span { color: var(--accent); }
   color: #172481;
 }
 
-.postcard {
-  position: absolute;
-  inset: 22% 15%;
-  border: 1px solid currentColor;
-  border-radius: .35rem;
-  background: #fff3d9;
-  box-shadow: 1.4cqw 1.6cqw 0 currentColor;
-  transform: rotate(-12deg);
-}
-
-.post-lines {
-  position: absolute;
-  left: 12%;
-  bottom: 24%;
-  width: 34%;
-  height: 20%;
-  border-block: 1px solid currentColor;
-}
-
-.post-lines::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  inset-inline: 0;
-  border-top: 1px solid currentColor;
-}
-
-.stamp {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  top: 11%;
-  right: 9%;
-  width: 24%;
-  aspect-ratio: 1;
-  border: 1px dashed var(--ink);
-  background: var(--orange);
-  color: var(--ink);
-  font-size: 9cqw;
-}
-
-.post-arrow {
-  position: absolute;
-  bottom: 8%;
-  right: 7%;
-  line-height: 1;
-  font-size: 23cqw;
-  font-weight: 900;
-}
-
-
 .tap-ripple, .tap-particle {
   position: absolute;
   z-index: 1;
@@ -710,7 +659,7 @@ h1 span, h2 span { color: var(--accent); }
   background-color: #254b43;
 }
 
-.project img {
+.project .art > img {
   display: block;
   width: 100%;
   height: 100%;
@@ -752,7 +701,7 @@ h1 span, h2 span { color: var(--accent); }
   /* On supporting browsers the artwork follows the finger, including mid-swipe. */
   @supports (animation-timeline: view(inline)) {
     .project { view-timeline: --slide inline; }
-    .project img {
+    .project .art > img {
       animation: slide-art linear both;
       animation-timeline: --slide;
     }

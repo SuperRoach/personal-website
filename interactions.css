@@ -1,0 +1,325 @@
+.project .art > img[hidden] { display: none; }
+
+.art .demo-trigger, .demo-stage {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  touch-action: manipulation;
+}
+
+.art .demo-trigger:focus-visible { outline-offset: -5px; }
+.pliant-art .demo-trigger:focus-visible { outline-color: var(--paper); }
+.art .demo-trigger:active { transform: none; }
+
+.demo-trigger span, .art .demo-close {
+  position: absolute;
+  right: clamp(.55rem, 3cqw, 1.25rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 2em;
+  box-shadow: 2px 3px var(--ink);
+  font-weight: 700;
+  font-size: clamp(.8125rem, 3.6cqw, 1rem);
+}
+
+.demo-trigger span {
+  bottom: clamp(.65rem, 3cqw, 1.25rem);
+  padding: .62em .96em .62em .75em;
+}
+
+.art .demo-trigger svg { width: 1.22em; height: 1.22em; }
+.athena-art .demo-trigger svg { fill: currentColor; }
+.art .demo-close { top: clamp(.45rem, 2.5cqw, 1.1rem); width: 42px; height: 42px; }
+.art .demo-close:focus-visible { outline-color: var(--ink); outline-offset: -5px; }
+
+@media (hover: hover) {
+  .art .demo-trigger:hover span, .art .demo-close:hover { background: var(--hello-accent); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-trigger span { transition: transform .17s, background-color .17s; }
+  .demo-trigger:hover span { transform: translateY(-3px); }
+  .demo-trigger:active span { transform: translateY(2px); }
+  .demo-stage { animation: appear .25s ease-out; }
+  @keyframes appear { from { transform: scale(.97); opacity: 0; } }
+}
+
+/* The presence preview fits the illustration, including shallow landscape cards. */
+.phone-demo {
+  container: phone / size;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2%;
+}
+
+.phone-screen {
+  background: #131b43;
+  color: var(--paper);
+  border: 2px solid #0b102d;
+  border-radius: clamp(.875rem, 6cqmin, 2rem);
+  box-shadow: 4px 5px #0b102d;
+  width: min(78%, 23rem);
+  padding: 3.2cqmin;
+  font-size: clamp(.875rem, 5cqmin, 1.375rem);
+  font-weight: 700;
+}
+
+.phone-switch {
+  display: flex;
+  padding: 3px;
+  border-radius: 2rem;
+  background: #29335a;
+  margin-bottom: .4em;
+}
+
+.phone-switch button {
+  flex: 1;
+  border: 0;
+  border-radius: 2rem;
+  min-height: 44px;
+  font-size: .95em;
+  font-weight: 700;
+}
+
+.phone-switch button[aria-pressed="true"] { background: #b6c1ff; color: #131b43; }
+.phone-screen button:focus-visible { outline: 2px solid #ffd890; outline-offset: 1px; }
+.phone-screen ul { list-style: none; padding: 0; margin: 0; }
+.phone-screen li {
+  display: flex;
+  align-items: center;
+  gap: .72em;
+  height: clamp(27px, 15cqmin, 68px);
+  padding: 0 .42em;
+}
+
+.phone-screen li + li { border-top: 1px solid #ffffff26; }
+.phone-screen small { margin-left: auto; color: #cfd8ff; font-size: .82em; font-weight: 500; }
+
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  color: #131b43;
+  flex: none;
+  width: 1.9em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: .95em;
+}
+
+li:nth-child(2) .avatar { background: #b6c1ff; }
+li:nth-child(3) .avatar { background: var(--hello-accent); }
+.phone-screen ul:first-of-type .avatar::after {
+  content: "";
+  position: absolute;
+  bottom: -3%;
+  right: -8%;
+  width: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #131b43;
+  background: #6ce9ab;
+}
+
+.phone-screen .offline .avatar { filter: grayscale(1); }
+.phone-screen ul:first-of-type .offline .avatar::after { background: #8288a1; }
+.phone-status {
+  color: #121944;
+  font-weight: 700;
+  font-size: clamp(.8125rem, 4cqmin, 1.1rem);
+  padding-top: 4px;
+}
+
+@container phone (width < 500px) {
+  .phone-screen { margin-right: 44px; width: calc(100% - 80px); }
+}
+
+@container phone (height < 220px) {
+  .phone-screen { padding: 5px 8px; border-radius: .9rem; font-size: .8125rem; }
+  .phone-switch { margin: 0; padding: 0; }
+  .phone-switch button { min-height: 33px; padding-inline: .15em; }
+  .phone-screen .avatar { width: 1.6em; }
+  .phone-screen li { padding: 0 .2em; height: clamp(24px, 16cqh, 32px); }
+  .phone-demo { gap: 1%; }
+  .phone-status { font-size: .75rem; }
+}
+
+@container phone (height < 150px) {
+  .phone-screen li { height: 21px; }
+  .phone-screen .avatar { width: 1.35em; }
+  .phone-status { font-size: .7rem; padding-top: 3px; }
+}
+
+@container phone (width < 265px) {
+  .phone-screen { width: calc(100% - 66px); padding-inline: 5px; }
+  .phone-screen li { gap: .4em; padding: 0; }
+  .phone-screen .avatar { width: .65rem; font-size: 0; }
+  .phone-screen ul:first-of-type .avatar::after {
+    inset: 0;
+    width: 100%;
+    border: none;
+  }
+  .phone-screen small { font-size: .78em; }
+}
+
+@container phone (width < 205px) {
+  .phone-screen .avatar { display: none; }
+  .phone-screen { font-size: .75rem; }
+}
+
+/* A two-sided postcard. Keep the text upright when the back faces the reader. */
+.post { perspective: 1100px; }
+.postcard {
+  position: absolute;
+  inset: 22% 15%;
+  transform: rotate(-12deg);
+  transform-style: preserve-3d;
+}
+
+.postcard.is-flipped { inset: 9% 7%; transform: rotateY(180deg); }
+.post-front, .post-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid currentColor;
+  border-radius: .45rem;
+  background: #fff3d9;
+  box-shadow: 1.4cqw 1.6cqw 0 currentColor;
+  color: #172481;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.post button {
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.post-front:disabled { cursor: default; }
+.post-front:disabled .flip-hint { display: none; }
+.post-front:focus-visible, .post-back button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.post-lines {
+  position: absolute;
+  left: 10%;
+  bottom: 23%;
+  width: 34%;
+  height: 22%;
+  border-block: 1px solid currentColor;
+}
+.post-lines::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  border-top: 1px solid currentColor;
+}
+
+.stamp {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: 10%;
+  right: 7%;
+  width: 24%;
+  aspect-ratio: 1.12;
+  border: 1.5px dashed;
+  padding: .65cqw;
+  background: var(--paper);
+}
+.stamp img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.stamp img[src*="bigscreen"] { background: #b6c1ff; }
+.stamp img[src*="athena"] { background: #ffcf9f; }
+.stamp img[src*="pliant"] { background: #254b43; }
+
+.flip-hint {
+  position: absolute;
+  bottom: 10%;
+  right: 7%;
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  font-size: clamp(.8rem, 4.5cqw, 1.6rem);
+  font-weight: 750;
+  letter-spacing: -.04em;
+}
+.flip-hint span { font-size: 1.45em; line-height: 1; }
+.post-back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  transform: rotateY(180deg);
+  gap: .45em;
+  padding: 0 6%;
+  font-size: clamp(.75rem, 4.25cqw, 1.4rem);
+  letter-spacing: -.02em;
+}
+
+.post-back strong { font-size: 2.44em; line-height: 1; letter-spacing: -.065em; }
+.post-back strong span { color: #de4a17; }
+.post-back > a:first-of-type { text-underline-offset: .15em; }
+.back-to-front {
+  color: inherit;
+  position: absolute;
+  top: 3%;
+  right: 3%;
+  background: none;
+  border-radius: 50%;
+  border: none;
+  width: 44px;
+  height: 44px;
+  font-size: 1.8em;
+  font-weight: 700;
+}
+.save-contact {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  padding: .6em 1em;
+  min-height: 44px;
+  border-radius: .4em;
+  margin-top: .75em;
+  color: var(--paper);
+  background: var(--blue);
+  font-weight: 700;
+  letter-spacing: normal;
+  text-decoration: none;
+}
+.save-contact svg {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.save-contact:focus-visible { outline-color: var(--blue); }
+@container (width < 290px) {
+  .postcard.is-flipped { inset: 5%; }
+  .post-back { gap: .32em; padding: 0 4%; font-size: clamp(.68rem, 4.6cqw, .8rem); }
+  .post-back strong { font-size: 2.1em; }
+  .back-to-front { top: 0; right: 0; }
+  .save-contact { margin-top: .35em; min-height: 38px; }
+}
+@media (hover: hover) {
+  .postcard:has(.post-front:hover) { transform: rotate(-7deg) translateY(-2%); }
+  .back-to-front:hover { background: #ffd890; }
+  .save-contact:hover { background: var(--ink); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .postcard { transition: transform .55s, inset .5s; }
+}

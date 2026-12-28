@@ -1,0 +1,81 @@
+.athena-lap {
+  container: lap / size;
+  position: absolute;
+  inset: 0;
+  color: #13172b;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.athena-lap > * {
+  --inset: clamp(10px, 5cqmin, 24px);
+  position: absolute;
+}
+
+.athena-lap .lap-heading {
+  top: var(--inset);
+  left: var(--inset);
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  font-size: clamp(1rem, 6cqmin, 1.625rem);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+
+.athena-lap .lap-heading span {
+  border: 1.5px solid;
+  border-radius: .3em;
+  background: #ffdf8a;
+  padding: .12em .33em;
+  font-size: .73em;
+  letter-spacing: 0;
+}
+
+.athena-lap .lap-map {
+  top: calc(var(--inset) + clamp(1.2rem, 7cqmin, 2rem));
+  left: 0;
+  width: 100%;
+  height: calc(100% - 2 * var(--inset) - clamp(1.2rem, 7cqmin, 2rem) - 44px);
+  pointer-events: none;
+}
+
+.athena-lap .lap-distance {
+  left: var(--inset);
+  bottom: var(--inset);
+  font-size: clamp(.875rem, 4.5cqmin, 1.25rem);
+  line-height: 44px;
+  letter-spacing: -.03em;
+}
+
+.athena-lap .lap-distance strong { font-size: 1.4em; }
+
+.athena-lap .lap-toggle {
+  bottom: var(--inset);
+  right: var(--inset);
+  padding: 0 1em;
+  border: 1.5px solid var(--ink);
+  border-radius: 2em;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(.875rem, 4.5cqmin, 1.125rem);
+  font-weight: 700;
+  height: 44px;
+  min-width: 6.5em;
+}
+
+@media (hover: hover) {
+  .athena-lap .lap-toggle:hover { background: var(--blue); }
+}
+
+/* Leave the right edge free for both controls in shallow panels. */
+@container lap (height < 205px) {
+  .athena-lap .lap-map {
+    top: 24px;
+    width: calc(100% - 98px);
+    height: calc(100% - 50px);
+  }
+  .athena-lap .lap-heading { top: 7px; font-size: .875rem; }
+  .athena-lap .lap-toggle { min-width: 84px; padding: 0 .6em; }
+  .athena-lap .lap-distance { line-height: 1; bottom: 7px; font-size: .8rem; }
+}
